@@ -8,7 +8,7 @@ def align(point_cloud_path: Path, raster_path: Path, output_dir: Path) -> tuple[
 
     Args:
         point_cloud_path: Path to the AHN5 point cloud file.
-        raster_path: Path to the Sentinel-2 raster file.
+        raster_path: Path to the PDOK aerial imagery raster file.
         output_dir: Directory to save the aligned outputs into.
 
     Returns:

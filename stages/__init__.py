@@ -1,1 +1,1 @@
-"""Pipeline stages: fetch_ahn, fetch_sentinel, align, colorize, export, validate."""
+"""Pipeline stages: fetch_ahn, fetch_pdok_imagery, align, colorize, export, validate."""

@@ -3,7 +3,7 @@
 Quick overview, with detail living in each linked file — this file should stay short.
 
 ## What this is
-Layer 1: colorize an AHN5 point cloud tile using Sentinel-2 imagery, built as a full mini end-to-end pipeline (not a throwaway script), with clean stage interfaces so an ML step can be added later.
+Layer 1: colorize an AHN5 point cloud tile using PDOK aerial orthophoto imagery, built as a full mini end-to-end pipeline (not a throwaway script), with clean stage interfaces so an ML step can be added later.
 
 ## Contents
 - [`layer1-stack.md`](./layer1-stack.md) — the locked-in tech choices for Layer 1

@@ -1,4 +1,4 @@
-"""Stage: colorize — apply Sentinel-2 imagery colors to the aligned point cloud."""
+"""Stage: colorize — apply PDOK aerial imagery colors to the aligned point cloud."""
 
 from pathlib import Path
 

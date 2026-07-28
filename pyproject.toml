@@ -7,11 +7,12 @@ name = "ahn-sentinel-fusion"
 version = "0.1.0"
 description = "Layer 1 of a GeoAI fusion POC: colorize an AHN5 LiDAR point cloud tile using Copernicus Sentinel-2 imagery."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = [
     "prefect",
     "requests",
     "python-dotenv",
+    "pyproj",
 ]
 
 [tool.setuptools]
