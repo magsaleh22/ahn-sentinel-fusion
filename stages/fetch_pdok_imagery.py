@@ -4,15 +4,16 @@ import logging
 from pathlib import Path
 
 import requests
-from pyproj import Transformer
+from pyproj import CRS, Transformer
 
 logger = logging.getLogger(__name__)
 
 WMS_URL = "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0"
 LAYER = "Actueel_orthoHR"
 PIXEL_SIZE_M = 0.08
+RASTER_CRS = "EPSG:28992"
 
-_wgs84_to_rd = Transformer.from_crs("EPSG:4326", "EPSG:28992", always_xy=True)
+_wgs84_to_rd = Transformer.from_crs("EPSG:4326", RASTER_CRS, always_xy=True)
 
 
 def fetch_pdok_imagery(bbox: tuple[float, float, float, float], output_dir: Path) -> Path:
@@ -39,7 +40,7 @@ def fetch_pdok_imagery(bbox: tuple[float, float, float, float], output_dir: Path
         "REQUEST": "GetMap",
         "LAYERS": LAYER,
         "STYLES": "",
-        "CRS": "EPSG:28992",
+        "CRS": RASTER_CRS,
         "BBOX": f"{min_x},{min_y},{max_x},{max_y}",
         "WIDTH": width,
         "HEIGHT": height,
@@ -82,6 +83,10 @@ def fetch_pdok_imagery(bbox: tuple[float, float, float, float], output_dir: Path
             ]
         )
     )
+
+    # World file has no CRS of its own; write it alongside as a .prj so
+    # rasterio (and anything else) knows these coordinates are RD/EPSG:28992.
+    world_file.with_suffix(".prj").write_text(CRS.from_user_input(RASTER_CRS).to_wkt())
 
     logger.info("Saved PDOK aerial imagery (layer=%s) to %s", LAYER, output_path)
     return output_path

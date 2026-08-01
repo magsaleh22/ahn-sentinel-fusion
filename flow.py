@@ -7,7 +7,7 @@ from prefect import flow, task
 from stages.align import align
 from stages.colorize import colorize
 from stages.export import export
-from stages.fetch_ahn import fetch_ahn
+from stages.fetch_ahn import AHN_TILE_URL, fetch_ahn
 from stages.fetch_pdok_imagery import fetch_pdok_imagery
 from stages.validate import validate
 
@@ -23,6 +23,10 @@ validate_task = task(validate, name="validate")
 # Layer 1 AOI, kept consistent across all stages. Sized to stay within the PDOK
 # imagery WMS's 2500x2500px limit at 8cm resolution (1875x1875px here).
 AOI_BBOX_WGS84 = (4.953081, 52.355927, 4.955270, 52.357283)
+
+# Final export filename mirrors the AHN tile's own naming, e.g.
+# "AHN5_C_125000_485000_RGB.laz", so it's identifiable against its source tile.
+_AHN_TILE_STEM = Path(AHN_TILE_URL).name.removesuffix(".COPC.LAZ")
 
 
 @flow(name="ahn-sentinel-fusion")
@@ -49,7 +53,7 @@ def fusion_flow(
     colorized_path = colorize_task(
         aligned_point_cloud_path, aligned_raster_path, output_dir / "colorized.laz"
     )
-    exported_path = export_task(colorized_path, output_dir / "export.laz")
+    exported_path = export_task(colorized_path, output_dir / f"{_AHN_TILE_STEM}_RGB.laz")
     return validate_task(exported_path)
 
 

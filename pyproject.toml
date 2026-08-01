@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ahn-sentinel-fusion"
 version = "0.1.0"
-description = "Layer 1 of a GeoAI fusion POC: colorize an AHN5 LiDAR point cloud tile using Copernicus Sentinel-2 imagery."
+description = "Layer 1 of a GeoAI fusion POC: colorize an AHN5 LiDAR point cloud tile using PDOK aerial orthophoto imagery."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -13,6 +13,10 @@ dependencies = [
     "requests",
     "python-dotenv",
     "pyproj",
+    "laspy",
+    "lazrs",
+    "rasterio",
+    "numpy",
 ]
 
 [tool.setuptools]

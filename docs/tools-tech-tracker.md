@@ -16,8 +16,8 @@ Extensible — add a row whenever a new layer needs a new piece of infrastructur
 | Containerization | Docker | Not decided | Not needed for Layer 1 locally; consider once pipeline is stable, for portability/CV |
 | Task runner | Make or just Prefect CLI | Not decided | May be redundant with Prefect — decide once flow exists |
 | MLOps / ML tracking | MLflow (or none yet) | Not decided | Only relevant once an ML stage is actually injected — don't set up prematurely |
-| Point cloud I/O | laspy / PDAL | Not decided | For reading AHN LAZ files |
-| Geospatial ops | rasterio | Not decided | Reprojection/alignment between LiDAR and PDOK raster (pyproj already decided above for coordinate conversion) |
+| Point cloud I/O | `laspy` (+ `lazrs` for LAZ) | Decided | Reading and writing LAZ files; chosen over PDAL — pure-Python/pip install, no native PDAL/GDAL system dependency. Can't author valid COPC output though (read-only for that part) — see `docs/layer1-stack.md` |
+| Geospatial ops | `rasterio` | Decided | Reading the PDOK JPEG+world-file raster (CRS, bounds, pixel sampling) |
 | GitHub CLI (`gh`) | — | Not decided | Nice-to-learn later; using web interface for repo creation now to avoid Day 1 friction |
 
 <!-- Add notes/clarifications below each row as tools get chosen -->
