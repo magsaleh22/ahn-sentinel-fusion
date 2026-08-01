@@ -114,3 +114,15 @@ back to an overlap-fraction threshold instead.
     standalone LAZ. `export` just copies it to its final name, mirroring the
     AHN tile's own naming (`AHN5_C_125000_485000_RGB.laz`, derived from
     `fetch_ahn.py`'s `AHN_TILE_URL` in `flow.py`) rather than a generic name.
+
+**TODO / pay attention to — repo name no longer matches what it does:** the
+repo, `pyproject.toml`'s `name`, and both `README.md`/`CLAUDE.md` titles are
+all `ahn-sentinel-fusion`, but Sentinel-2 was dropped for PDOK aerial imagery
+back on 2026-07-26 (see the decision log above) — this is portfolio/CV work,
+so a misleading name is a real (if small) issue once it's actually being
+shown to people. Deferred for now since renaming mid-flight (GitHub repo
+name, `pyproject.toml`, local git remote) is churn better done once, after
+Layer 1 (or the project) is in a more finished/shareable state — and future
+layers could still change the imagery story again. `docs/README.md` already
+sidesteps the issue by calling this "GeoAI Fusion POC" rather than repeating
+the Sentinel name; that's the natural candidate if/when it's renamed.
